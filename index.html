@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Unit 13 - My Room</title>
+<style>*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#2b2350;--coral:#ff6b6b;--teal:#12b5a5;--sun:#ffc53d;--sky:#4dabf7;--grape:#8b5cf6;--cream:#fff8ec}
+html,body{width:100%;height:100%;overflow:hidden;background:#171230;font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink)}
+h1,h2,h3,.fun,button{font-family:"Segoe UI Black","Arial Rounded MT Bold","Segoe UI",sans-serif}
+#stage{position:absolute;width:1600px;height:900px;left:50%;top:50%;transform-origin:center;overflow:hidden;background:var(--cream)}
+.slide{position:absolute;inset:0;display:none;padding:118px 70px 70px;--c:var(--coral);background:radial-gradient(circle at 8% 110%,#ffe3c4 0 260px,transparent 262px),radial-gradient(circle at 100% -10%,#dff6f3 0 330px,transparent 332px),var(--cream)}
+.slide.on{display:block;animation:in .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+.slide h2{font-size:58px;line-height:1.05}
+.slide h2 i{font-style:normal;color:var(--c)}
+.sub{font-size:28px;margin-top:6px;color:#6b6391;font-weight:600}
+#bar{position:absolute;left:0;top:0;right:0;height:86px;display:flex;align-items:center;gap:8px;padding:0 30px;z-index:20;pointer-events:none}
+#bar .chip{font-size:20px;font-weight:800;padding:8px 18px;border-radius:40px;background:#fff;box-shadow:0 4px 14px #2b235018;color:#a39dc0}
+#bar .chip.on{background:var(--ink);color:#fff}
+#bar .chip.done{color:var(--teal)}
+#timer{position:absolute;right:28px;top:14px;width:136px;height:136px;z-index:30;cursor:pointer;border-radius:50%;background:#fff;box-shadow:0 10px 30px #2b235030;display:none}
+#timer svg{width:100%;height:100%;transform:rotate(-90deg)}
+#timer circle{fill:none;stroke-width:11}
+#timer b{position:absolute;inset:0;display:grid;place-items:center;font-size:36px;font-variant-numeric:tabular-nums}
+#timer small{position:absolute;bottom:23px;left:0;right:0;text-align:center;font-size:13px;font-weight:800;color:#a39dc0}
+#timer.low{animation:pulse 1s infinite}
+#timer.end{animation:shake .4s 6;background:#ffe0e0}
+@keyframes pulse{50%{transform:scale(1.08)}}
+@keyframes shake{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+.card{background:#fff;border-radius:34px;box-shadow:0 14px 34px #2b23501a}
+.row{display:flex;gap:30px;align-items:stretch}
+.center{text-align:center}
+.f{opacity:0;transform:translateY(26px) scale(.96);transition:.45s cubic-bezier(.2,1.4,.4,1);pointer-events:none}
+.f.show{opacity:1;transform:none;pointer-events:auto}
+button{font-size:28px;border:0;border-radius:50px;padding:14px 32px;background:var(--ink);color:#fff;cursor:pointer;box-shadow:0 6px 0 #0000002e}
+button:active{transform:translateY(4px);box-shadow:none}
+button.coral{background:var(--coral)}button.teal{background:var(--teal)}button.sun{background:var(--sun);color:var(--ink)}button.sky{background:var(--sky)}button.grape{background:var(--grape)}
+.pill{display:inline-block;padding:6px 22px;border-radius:40px;background:var(--sun);font-weight:800;font-size:26px}
+.pop{animation:pop .5s}
+@keyframes pop{40%{transform:scale(1.12)}}
+.wob{animation:shake .35s 3}
+.float{animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-16px)}}
+.s{color:var(--coral)}
+/* overlays */
+.ov{position:absolute;inset:0;background:#171230e8;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;gap:28px;color:#fff;text-align:center}
+.ov.on{display:flex}
+#dock{position:absolute;left:18px;bottom:12px;z-index:40;display:flex;gap:8px;opacity:.35}
+#dock:hover{opacity:1}
+#dock button{font-size:18px;padding:7px 14px;box-shadow:none}
+#num{position:absolute;right:26px;bottom:16px;z-index:40;font-weight:800;color:#a39dc0;font-size:20px}
+canvas#fx{position:absolute;inset:0;z-index:60;pointer-events:none}
+.mis{display:flex;align-items:center;gap:34px;padding:52px 44px;font-size:42px;font-weight:700;border-left:18px solid var(--c)}
+.mis b{font-size:86px}.mis em{font-style:normal;font-weight:900;color:var(--c)}
+.rule{flex:1;padding:46px 26px}.rule b{font-size:100px;display:block}.rule h3{font-size:42px;margin:12px 0}.rule p{font-size:30px}
+.mys{width:310px;text-align:center;padding:30px 10px}.mys h3{font-size:36px;margin-top:10px}
+.pick{width:380px;padding:30px;text-align:center;cursor:pointer;border:8px solid transparent}.pick b{font-size:100px}.pick h3{font-size:34px}
+.pick.yes{border-color:var(--teal);background:#e2fbf7}.pick.no{opacity:.35}
+.fc{display:flex;gap:46px;margin-top:30px}
+.fc .pic{width:640px;height:580px;display:grid;place-items:center}
+.fc .txt{flex:1;display:flex;flex-direction:column;justify-content:center;gap:20px}
+.fc .w{font-size:130px;line-height:1;cursor:pointer}
+.fc .ipa{font-size:44px;color:#6b6391}.fc .syl{font-size:46px;font-weight:900;color:var(--grape)}
+.fc .ex{font-size:44px;font-weight:700;padding:22px 34px}
+.fc .act{font-size:36px;font-weight:700;background:#e2fbf7;padding:18px 34px}
+.scene .it{cursor:pointer}
+#explore .tag{position:absolute;transform:translate(-50%,-50%);background:var(--ink);color:#fff;font:900 28px "Segoe UI";padding:6px 20px;border-radius:30px;animation:pop .5s;pointer-events:none}
+#race{display:flex;gap:30px;margin-top:22px}
+.team{flex:1;padding:18px 22px;border-top:16px solid var(--sky)}.team h3{font-size:36px;text-align:center}
+.team .pics{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:8px}
+.team .pc{width:200px;text-align:center}.team .pc span{display:block;font:900 30px "Segoe UI";height:40px;border-bottom:5px dashed #c9c4e0;color:transparent}
+.team.key .pc span{color:var(--ink)}
+#slapGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:22px}
+#slapGrid div{height:228px;display:grid;place-items:center;cursor:pointer;border:8px solid transparent}
+#slapGrid .yes{border-color:var(--teal);background:#d8faf4}#slapGrid .no{border-color:var(--coral);background:#ffe3e3}
+.q{padding:18px 26px;font-size:32px;font-weight:700;position:relative;min-height:100px}
+.q span{position:absolute;right:22px;top:22px;font:900 40px "Segoe UI";color:var(--coral)}
+#strips{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:28px;min-height:150px;align-content:flex-start}
+.strip{font-size:32px;font-weight:800;padding:12px 28px;background:var(--sun);border-radius:16px;cursor:pointer;box-shadow:0 5px 0 #0002}
+.col{flex:1;height:400px;padding:20px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.colname{background:var(--teal);color:#fff;border-radius:30px;padding:8px 40px;font-size:36px}
+.ru{flex:1;padding:22px}.ru .hand{font-size:80px}.ru h3{font-size:72px}.ru p{font-size:36px}.ru .ex{height:140px;display:flex;justify-content:center}
+.snd{flex:1;padding:44px 12px;cursor:pointer;height:480px}.snd h3{font-size:80px;color:var(--grape)}.snd p{font-size:48px;font-weight:700;margin-top:30px;line-height:1.5}
+#chant{margin:40px 0 34px;text-align:center}
+#chant p{font:900 50px "Segoe UI";padding:16px;opacity:.4;transition:.2s}
+#chant p.on{opacity:1;transform:scale(1.14);color:var(--sun)}
+.ln{font-size:31px;font-weight:700;padding:9px 24px;display:flex;gap:10px;align-items:center;white-space:nowrap}
+.ln b{margin-left:auto;background:var(--coral);color:#fff;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:34px}
+.ln b.show{background:var(--teal)}
+.ln em{font-style:normal;color:var(--teal);font-weight:900;border-bottom:4px dashed #c9c4e0;min-width:270px}
+.ln em.f{transform:none;color:var(--coral)}
+figure{background:#fff;border-radius:24px;box-shadow:0 10px 24px #2b23501a;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;height:290px}
+figure img{max-width:100%;height:225px;object-fit:contain}figcaption{font:900 34px "Segoe UI";color:var(--coral)}
+#cards{display:grid;grid-template-columns:repeat(7,1fr);gap:16px;margin-top:22px}
+.bc{height:200px;border-radius:24px;background:linear-gradient(135deg,var(--grape),var(--sky));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font:900 56px "Segoe UI";cursor:pointer;box-shadow:0 8px 0 #0002;text-align:center}
+.bc.open{background:#fff;color:var(--ink);font-size:24px}.bc.open div{display:flex;flex-wrap:wrap;justify-content:center}
+.bc.sel{outline:8px solid var(--sun)}.bc.used{opacity:.25;pointer-events:none}
+.basket{width:420px;height:190px;background:var(--teal);color:#fff;border-radius:20px 20px 90px 90px;font:900 48px "Segoe UI";display:flex;align-items:center;justify-content:center;gap:24px;cursor:pointer;box-shadow:0 10px 0 #0002;border-top:20px solid #00000030}
+.basket span{background:#fff;color:var(--ink);border-radius:50%;width:78px;height:78px;display:grid;place-items:center}
+#picked{width:520px;font:900 40px "Segoe UI";display:grid;place-items:center;padding:14px}
+#bank{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+#bank div{text-align:center;font-size:24px;font-weight:800;cursor:pointer}
+.paper{padding:18px 40px;font-size:35px;font-weight:600}.paper p{padding:8px 0;border-bottom:3px solid #eeeaf8}.paper h3{color:var(--coral)}
+#memCover{position:absolute;inset:0;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;color:#fff}
+#memCover div{font-size:80px}
+#memCover.look{inset:auto 0 0 auto;background:none;color:var(--coral)}
+#memCover.look button{display:none}#memCover.look div{background:#fff;border-radius:30px;padding:0 30px}
+#rooms{display:flex;gap:60px}
+.troom{width:600px;height:460px;background:#dff1ff;border-radius:30px;border-bottom:90px solid #f2d3a8;color:var(--ink);display:flex;flex-wrap:wrap;align-content:flex-end;padding:10px;position:relative}
+.troom h3{position:absolute;top:14px;left:0;right:0;font-size:40px}
+#names{width:520px;height:250px;font:600 26px "Segoe UI";border-radius:16px;padding:14px}
+#who{font:900 110px "Segoe UI";color:var(--sun);min-height:150px}
+#bar{gap:6px}#bar .chip{font-size:15px;padding:6px 11px}
+.boxw p{font-size:40px;font-weight:700;padding:12px 0;border-bottom:3px solid #eeeaf8}.boxw small{font-size:24px;color:#a39dc0}
+.q{min-height:0;padding:10px 20px;font-size:27px}.q span{top:10px;font-size:34px}
+#hw .mis{padding:18px 26px}#hw .mis span{font-size:30px;line-height:1.25}#hw .mis b{font-size:60px}
+
+.hl{color:var(--coral)}</style></head><body>
+<div id="stage">
+<div id="bar"></div>
+<div id="timer"><svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="60" stroke="#eeeaf8"/><circle id="arc" cx="70" cy="70" r="60" stroke-dasharray="377" stroke-linecap="round"/></svg><b></b><small></small></div>
+<div id="deck">
+<!-- STEP 1: Warm-up (3 min) + Lead-in (1 min) -->
+<section class="slide" data-st="0" style="padding:0">
+ <div style="position:absolute;right:0;top:0;width:860px;height:900px" data-scene></div>
+ <div style="position:absolute;left:0;top:0;bottom:0;width:760px;background:linear-gradient(120deg,#2b2350,#4c3a9b);border-radius:0 420px 420px 0;padding:190px 90px;color:#fff">
+  <span class="pill" style="color:var(--ink)">UNIT 13 · GRADE 5</span>
+  <h1 style="font-size:140px;line-height:.98;margin:34px 0">MY<br><span style="color:var(--sun)">ROOM</span></h1>
+  <h3 style="font-size:44px">There's · There are</h3>
+  <p style="font-size:28px;margin-top:26px;opacity:.8">Let's explore, count and describe!</p>
+ </div>
+</section>
+
+<section class="slide" data-st="0">
+ <h2>Today's <i>mission</i> 🚀</h2><p class="sub">By the end of the lesson, you can…</p>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:48px">
+  <div class="f card mis" style="--c:var(--coral)"><b>👀</b><span>Say <em>10 bedroom words</em></span></div>
+  <div class="f card mis" style="--c:var(--teal)"><b>🗣️</b><span>Use <em>There's</em> and <em>There are</em></span></div>
+  <div class="f card mis" style="--c:var(--sky)"><b>✏️</b><span>Write <em>5 sentences</em> about a bedroom</span></div>
+  <div class="f card mis" style="--c:var(--grape)"><b>🤝</b><span>Share your room with friends</span></div>
+ </div>
+</section>
+
+<section class="slide" data-st="0">
+ <h2>Be a <i>Bedroom Builder</i>!</h2><p class="sub">Win points. Build your team's room.</p>
+ <div class="row" style="margin-top:44px">
+  <div class="card center rule f"><b>✋</b><h3>Raise your hand</h3><p>Ask me anything!</p></div>
+  <div class="card center rule f"><b>👂</b><h3>Listen to friends</h3><p>One voice at a time</p></div>
+  <div class="card center rule f"><b>💛</b><h3>Mistakes are OK</h3><p>Try again!</p></div>
+ </div>
+ <div class="f card center" style="margin-top:40px;padding:30px;font-size:46px;font-weight:900">Teacher: <span style="color:var(--coral)">“1, 2, 3, eyes on me!”</span> &nbsp; Class: <span style="color:var(--teal)">“1, 2, eyes on you!”</span></div>
+</section>
+
+<section class="slide" data-st="0" data-t="180">
+ <h2>Mystery <i>Box</i> 🎁</h2><p class="sub">Listen, touch and guess. “It's a …!”</p>
+ <div class="row" style="margin-top:50px;justify-content:center;align-items:center">
+  <div id="mbox" style="cursor:pointer" class="float">__box:330__</div>
+  <div class="f card mys" data-say="It's a ball">__ball:230__<h3>It's a ball!</h3></div>
+  <div class="f card mys" data-say="It's a teddy">__teddy:230__<h3>It's a teddy!</h3></div>
+  <div class="f card mys" data-say="It's a pillow">__pillow:230__<h3>It's a pillow!</h3></div>
+ </div>
+ <p class="center" style="font-size:30px;font-weight:700;margin-top:44px">Click the box to shake it 👆</p>
+</section>
+
+<section class="slide" data-st="0" data-t="60">
+ <h2>Where do you <i>see</i> these things?</h2>
+ <div class="row center" style="justify-content:center;margin-top:30px">__ball:150__ __teddy:150__ __pillow:150__</div>
+ <div class="row" style="margin-top:44px;justify-content:center">
+  <div class="card pick" data-ok="0"><b>🍳</b><h3>In the kitchen</h3></div>
+  <div class="card pick" data-ok="1"><b>🛏️</b><h3>In the bedroom</h3></div>
+  <div class="card pick" data-ok="0"><b>🏫</b><h3>In the classroom</h3></div>
+ </div>
+ <p class="f center fun" style="font-size:56px;margin-top:40px;color:var(--coral)">Unit 13: MY ROOM</p>
+</section>
+
+<!-- STEP 2: Vocabulary, 6 min. Ten flashcard slides are generated, then the room and the TPR check -->
+<div id="flash"></div>
+
+<section class="slide" data-st="1" data-keep>
+ <h2>Stick the cards <i>in the room</i> 🔎</h2><p class="sub">The flashcards go on the board in the shape of a room. Click to check.</p>
+ <div class="card" style="width:1180px;height:640px;margin:14px auto 0;overflow:hidden;position:relative" id="explore" data-scene></div>
+</section>
+
+<section class="slide" data-st="1" data-keep>
+ <h2>Quick <i>check</i> 🕺</h2><p class="sub">Teacher does an action: say the word. Teacher says a word: do the action.</p>
+ <div class="card center" style="height:470px;margin-top:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
+  <div id="tprPic">__box:220__</div><h3 id="tprWord" style="font-size:100px">Ready?</h3><p id="tprAct" style="font-size:36px;font-weight:700;color:#6b6391;visibility:hidden">&nbsp;</p>
+ </div>
+ <div class="center" style="margin-top:28px"><button class="coral" id="tprNext">🎲 Next word</button> <button class="teal" id="tprShow">👀 Show action</button></div>
+</section>
+
+<!-- STEP 3: Picture-to-Word Race, 3 min -->
+<section class="slide" data-st="2" data-t="180">
+ <h2>Practice 1: <i>Picture-to-Word Race</i> 🏃</h2><p class="sub">One student, one word. Run, write in the circle, pass the marker. Check the other team's spelling.</p>
+ <div id="race"></div>
+ <div class="center" style="margin-top:22px"><button class="coral go">▶ Ready, steady, go!</button> <button class="teal" id="raceKey">✔ Show the words</button></div>
+</section>
+
+<!-- STEP 4: Slap the board, 4 min -->
+<section class="slide" data-st="3" data-t="240">
+ <h2>Practice 2: <i>Slap the Board</i> 👋</h2><p class="sub">Listen to the clue. Slap the picture and say the word. +1 point.</p>
+ <div id="slapGrid"></div>
+ <div style="display:flex;gap:18px;align-items:center;justify-content:center;margin-top:20px">
+  <button class="sun" data-round="0">1 · Word</button><button class="sun" data-round="1">2 · Definition</button><button class="sun" data-round="2">3 · Sentence</button>
+  <button class="sky" id="slapAgain">🔊 Again</button><span id="slapClue" class="fun" style="font-size:32px;min-width:520px">Choose a round.</span>
+ </div>
+</section>
+
+<!-- STEP 5: There's / There are, 5 min -->
+<section class="slide" data-st="4" data-t="300">
+ <h2>Look at <i>Nam's room</i>. Let's count!</h2>
+ <div class="row" style="margin-top:22px">
+  <div class="card" style="width:880px;height:600px;overflow:hidden" data-scene="poster"></div>
+  <div style="flex:1;display:flex;flex-direction:column;gap:11px">
+   <div class="card q">How many <b>beds</b>?<span class="f">ONE</span></div>
+   <div class="card q">How many <b>dolls</b>?<span class="f">THREE</span></div>
+   <div class="card q">How many <b>pillows</b>?<span class="f">TWO</span></div>
+   <div class="card q">How many <b>balls</b>?<span class="f">TWO</span></div>
+   <div class="card q">How many <b>cupboards</b>?<span class="f">ONE</span></div>
+   <div class="card q">How many <b>teddies</b>?<span class="f">ONE</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-st="4" data-keep>
+ <h2>Sort the <i>sentences</i> 🧩</h2><p class="sub">Work in pairs. Which column? Click a sentence to move it.</p>
+ <div id="strips"></div>
+ <div class="row" style="margin-top:26px"><div class="card col" id="col0"><h3 class="f colname">ONE thing</h3></div><div class="card col" id="col1"><h3 class="f colname" style="background:var(--coral)">TWO or more</h3></div></div>
+ <span class="f" data-cls="strips"></span>
+</section>
+
+<section class="slide" data-st="4" data-keep>
+ <h2>You found the <i>rule</i>! 💡</h2><p class="sub">Open your book, page 64. Read the speech bubble and the rule box.</p>
+ <div class="row" style="margin-top:36px">
+  <div class="f card center ru" style="border-top:18px solid var(--teal)"><div class="hand">☝️</div><h3 style="color:var(--teal)">There's</h3><p>+ a / one + <b>one</b> thing</p><div class="ex">__bed:130__</div><p><b>There's</b> a bed.</p></div>
+  <div class="f card center ru" style="border-top:18px solid var(--coral)"><div class="hand">🖐️</div><h3 style="color:var(--coral)">There are</h3><p>+ number + things<b class="s">s</b></p><div class="ex">__doll:130:3__</div><p><b>There are</b> three doll<b class="s">s</b>.</p></div>
+ </div>
+ <div class="f card center fun" style="margin-top:30px;padding:22px;font-size:44px;background:var(--sun)">There's = There is</div>
+</section>
+
+<section class="slide" data-st="4" data-keep>
+ <h2>Show me! ☝️ <i>or</i> 🖐️</h2><p class="sub">Look, show your hand, say the sentence.</p>
+ <div class="card center" style="height:560px;margin-top:30px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:30px">
+  <div id="fgPic">__kite:240__</div><h3 id="fgAns" style="font-size:66px;visibility:hidden">☝️ There's a kite.</h3>
+  <div><button class="teal" id="fgShow">Show answer</button> <button class="coral" id="fgNext">Next ▶</button></div>
+ </div>
+</section>
+
+<section class="slide" data-st="4" data-keep style="background:linear-gradient(135deg,#2b2350,#6d4bd1);color:#fff">
+ <h2>Clap and <i style="color:var(--sun)">chant</i>! 🎵</h2>
+ <div id="chant"><p>There's a bed, a bed, a bed!</p><p>There are two balls, two balls, two balls!</p><p>There's a kite, a kite, a kite!</p><p>There are three dolls, three dolls, three dolls!</p></div>
+ <div class="center"><button class="sun" id="chantGo">▶ Play the beat</button></div>
+</section>
+
+<!-- STEP 6: Ex. 1, 3 min (2 min work + 1 min check) -->
+<section class="slide" data-st="5" data-t="120">
+ <h2>Practice 3: <i>Match</i> 🔗</h2><p class="sub">Student's Book, page 64, Exercise 1. Work alone for 2 minutes, then check with your partner.</p>
+ <div class="row" style="margin-top:28px">
+  <div style="width:700px;display:flex;flex-direction:column;gap:13px">
+   <div class="card ln">1. There are two toy boxes.<b class="show">e</b></div>
+   <div class="card ln">2. There's a toy box.<b class="f">a</b></div>
+   <div class="card ln">3. There's a doll.<b class="f">c</b></div>
+   <div class="card ln">4. There are three dolls.<b class="f">b</b></div>
+   <div class="card ln">5. There are four books.<b class="f">f</b></div>
+   <div class="card ln">6. There's a book.<b class="f">d</b></div>
+  </div>
+  <div style="flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
+   <figure><img src="__img:pa__"><figcaption>a</figcaption></figure><figure><img src="__img:pb__"><figcaption>b</figcaption></figure><figure><img src="__img:pc__"><figcaption>c</figcaption></figure>
+   <figure><img src="__img:pd__"><figcaption>d</figcaption></figure><figure><img src="__img:pe__"><figcaption>e</figcaption></figure><figure><img src="__img:pf__"><figcaption>f</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<!-- STEP 7: Basket Race (Ex. 2), 5 min = 4 min game + 1 min writing -->
+<section class="slide" data-st="6" data-t="240">
+ <h2>Practice 4: <i>Basket Race</i> 🧺</h2><p class="sub">Group A and B take turns. Pick a card, say the full sentence, choose the basket. Class: 👍 or 👎</p>
+ <div id="cards"></div>
+ <div class="row" style="justify-content:center;margin-top:24px">
+  <div class="basket" data-b="0">THERE'S <span>0</span></div>
+  <div id="picked" class="card center">Click a card</div>
+  <div class="basket" data-b="1" style="background:var(--coral)">THERE ARE <span>0</span></div>
+ </div>
+</section>
+
+<section class="slide" data-st="6" data-t="60">
+ <h2>Exercise 2: <i>Write the words</i> ✍️</h2><p class="sub">Student's Book, page 65. Write the words in the correct box.</p>
+ <div class="row" style="margin-top:34px">
+  <div class="card center" style="flex:1;padding:26px;border-top:18px solid var(--teal)"><h3 style="font-size:56px;color:var(--teal)">There's</h3>
+   <div class="boxw"><p>a bed <small>(example)</small></p><p class="f">a cupboard</p><p class="f">a doll</p><p class="f">a shelf</p><p class="f">a blanket</p></div></div>
+  <div class="card center" style="flex:1;padding:26px;border-top:18px solid var(--coral)"><h3 style="font-size:56px;color:var(--coral)">There are</h3>
+   <div class="boxw"><p>eight books <small>(example)</small></p><p class="f">two pillows</p><p class="f">five pencils</p><p class="f">ten cars</p><p class="f">six puzzles</p></div></div>
+ </div>
+</section>
+
+<!-- STEP 8: Ex. 3, 3 min -->
+<section class="slide" data-st="7" data-t="180">
+ <h2>Practice 5: <i>Count and write</i> 🔢</h2><p class="sub">Student's Book, page 65, Exercise 3. Count first, then write.</p>
+ <div class="row" style="margin-top:26px">
+  <div class="card" style="width:800px;height:600px;padding:10px;overflow:hidden"><img src="__img:room__" style="width:100%;height:100%;object-fit:contain"></div>
+  <div style="flex:1;display:flex;flex-direction:column;gap:9px">
+   <div class="card ln"><em>There's one</em> teddy. ✓</div>
+   <div class="card ln"><em>There are five</em> dolls. ✓</div>
+   <div class="card ln"><em class="f">There are two</em> balls.</div>
+   <div class="card ln"><em class="f">There's one</em> puzzle.</div>
+   <div class="card ln"><em class="f">There's one</em> kite.</div>
+   <div class="card ln"><em class="f">There are seven</em> books.</div>
+   <div class="card ln"><em class="f">There's one</em> bed.</div>
+   <div class="card ln"><em class="f">There's one</em> shelf.</div>
+  </div>
+ </div>
+</section>
+
+<!-- STEP 9: Production, 8 min = draw 2 + write 3 + share 2 + gallery and feedback 1 -->
+<section class="slide" data-st="8" data-t="120">
+ <h2>Your turn: <i>My Bedroom</i> 🎨</h2><p class="sub">Your bedroom OR your dream bedroom. Quick, simple pictures.</p>
+ <div class="row" style="margin-top:36px">
+  <div class="card center" style="width:640px;padding:30px"><h3 style="font-size:52px">STEP 1: DRAW</h3><p style="font-size:34px;margin:14px 0">Draw <b>5 things</b>.<br>Draw one thing <b>more than once</b>.</p><div style="border:6px dashed var(--sky);border-radius:26px;height:300px;display:grid;place-items:center;font-size:90px">✏️ 🖍️</div></div>
+  <div class="card" style="flex:1;padding:36px"><h3 style="font-size:40px;margin-bottom:18px">Word bank</h3><div id="bank"></div></div>
+ </div>
+</section>
+
+<section class="slide" data-st="8" data-t="180">
+ <h2>Step 2: <i>Write 5 sentences</i> ✏️</h2><p class="sub">Use at least one There's <b>and</b> one There are. Fast finishers: add in / on / under.</p>
+ <div class="row" style="margin-top:34px">
+  <div class="card paper" style="width:760px"><p>1. This is my room. There's ______</p><p>2. There are ______________</p><p>3. There's / There are ______</p><p>4. There's / There are ______</p><p>5. I love my room!</p></div>
+  <div class="card paper f" style="flex:1;background:#fff6d6"><h3>Example</h3><p>This is my room. <b>There's</b> a big bed.</p><p><b>There are</b> two pillow<b class="s">s</b> on the bed.</p><p><b>There's</b> a cupboard and a shelf.</p><p><b>There are</b> three doll<b class="s">s</b> on the shelf.</p><p>I love my room!</p></div>
+ </div>
+</section>
+
+<section class="slide" data-st="8" data-t="120">
+ <h2>Share in <i>groups of 3</i> 👫</h2><p class="sub">Groups of 3, 3 and 4.</p>
+ <div class="row" style="margin-top:56px">
+  <div class="card center rule"><b>🗣️</b><h3>Read</h3><p>Read your paragraph to your group.</p></div>
+  <div class="card center rule"><b>👂</b><h3>Listen & count</h3><p>How many things?</p></div>
+  <div class="card center rule"><b>✅</b><h3>Check</h3><p>Look at the success checklist.</p></div>
+ </div>
+ <div class="card center" style="margin-top:40px;padding:26px;font-size:34px;font-weight:800">✅ 5 things drawn &nbsp; ✅ 5 sentences &nbsp; ✅ There's + There are with <span class="s">-s</span> &nbsp; ✅ spelling of the 10 words</div>
+</section>
+
+<section class="slide" data-st="8" data-t="60">
+ <h2>Gallery <i>walk</i> ⭐</h2><p class="sub">Tape your worksheet on the board or the wall. Walk around and read.</p>
+ <div class="row" style="margin-top:56px">
+  <div class="card center rule"><b>🖼️</b><h3>Stick</h3><p>Tape your worksheet up.</p></div>
+  <div class="card center rule"><b>🚶</b><h3>Walk & read</h3><p>Read your classmates' paragraphs.</p></div>
+  <div class="card center rule"><b>⭐</b><h3>One star</h3><p>Put 1 star on the bedroom you like best.</p></div>
+ </div>
+</section>
+
+<!-- STEP 10: Memory Flash, 2 min -->
+<section class="slide" data-st="9" data-t="120">
+ <h2>Memory <i>Flash</i> ⚡</h2><p class="sub">Look for 10 seconds. Then say what you remember in full sentences.</p>
+ <div class="card" style="width:960px;height:520px;margin:10px auto 0;overflow:hidden;position:relative" id="mem">
+  <div id="memPic" style="height:100%"></div>
+  <div id="memCover"><div id="memTxt" class="fun">Ready?</div><button class="sun" id="memGo">▶ Look!</button> <button class="teal" id="memBack">Show again</button></div>
+ </div>
+ <div class="center" style="margin-top:14px"><button class="sun" data-ov="score">🏆 Count the points</button> <button class="teal" id="sigGo">☝️ or 🖐️ ?</button> <span id="sigTxt" class="fun" style="font-size:44px;margin-left:20px"></span></div>
+</section>
+
+<!-- STEP 11: Exit ticket, 2 min (1.5 min ticket + 30 s homework) -->
+<section class="slide" data-st="10" data-t="90">
+ <h2>Exit <i>ticket</i> 🎟️</h2><p class="sub">Work alone. You can do it!</p>
+ <div class="card paper" style="margin-top:30px;width:1300px">
+  <p>1. There ( is / are ) a teddy on the shelf.</p><p>2. There ( is / are ) three dolls in my room.</p><p>3. There ( is / are ) a cupboard next to the bed.</p>
+  <p style="display:flex;align-items:center;gap:10px">4. __pillow:100:2__ &nbsp; There are two ______________.</p>
+  <p>5. Write one sentence about your bedroom.</p><p style="text-align:center">☐ I can do it! &nbsp;&nbsp; ☐ Almost! &nbsp;&nbsp; ☐ I need help.</p>
+ </div>
+</section>
+
+<section class="slide" data-st="10" data-t="30">
+ <h2><i>Homework</i> 🏠</h2><p class="sub">About 20 minutes at home.</p>
+ <div id="hw" style="display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px">
+  <div class="card mis" style="--c:var(--coral)"><b>✍️</b><span><em>Write</em> 5 new sentences with There's / There are about a family member's bedroom.</span></div>
+  <div class="card mis" style="--c:var(--teal)"><b>🖼️</b><span><em>Picture & label:</em> draw or stick a photo of your bedroom. Label at least 6 objects.</span></div>
+  <div class="card mis" style="--c:var(--sky)"><b>🔤</b><span><em>Learn</em> the 10 words. Spelling check next lesson.</span></div>
+  <div class="card mis" style="--c:var(--grape)"><b>📖</b><span><em>Finish</em> your My Bedroom paragraph and Ex. 3 if not finished.</span></div>
+ </div>
+ <div class="card center fun" style="margin-top:30px;padding:20px;font-size:38px;background:var(--sun)">🌟 Challenge: add in / on / next to. “There's a teddy on the shelf.”</div>
+</section>
+
+<section class="slide" data-st="10" data-party style="background:linear-gradient(135deg,#ff6b6b,#8b5cf6);color:#fff;text-align:center;padding-top:150px">
+ <h1 style="font-size:120px">Great job,</h1><h1 style="font-size:96px;color:var(--sun)">Bedroom Builders!</h1>
+ <div style="margin:50px 0" class="float">__bed:200__ __teddy:200__ __kite:200__</div>
+ <h3 style="font-size:44px">See you next time! 👋</h3>
+</section>
+
+</div>
+<div class="ov" id="score"><h2 style="font-size:60px">🏆 Bedroom Builders</h2><div id="rooms">
+ <div><div class="troom" id="room0"></div><p style="margin-top:20px"><button class="teal" onclick="point(0,1)">+1 Team A</button> <button onclick="point(0,-1)">−1</button></p></div>
+ <div><div class="troom" id="room1"></div><p style="margin-top:20px"><button class="coral" onclick="point(1,1)">+1 Team B</button> <button onclick="point(1,-1)">−1</button></p></div>
+</div><p><button class="sun" data-ov="score">Close (S)</button> <button class="grape" onclick="resetScore()">Reset</button></p></div>
+<div class="ov" id="eyes" data-ov="eyes"><div style="font-size:220px">👀</div><h1 style="font-size:110px">1, 2, 3 — eyes on me!</h1><h3 style="font-size:60px;color:var(--sun)">1, 2 — eyes on you!</h3></div>
+<div class="ov" id="namer"><h2 style="font-size:50px">Who's next? 🎯</h2><div id="who">?</div><button class="coral" onclick="pickName()">Spin</button><textarea id="names" placeholder="Type student names here, one per line (before class)"></textarea><button class="sun" data-ov="namer">Close (N)</button></div>
+<div class="ov" id="help"><h2 style="font-size:56px">Phím tắt cho giáo viên</h2><div style="font-size:34px;line-height:1.9;text-align:left">
+ → hoặc dấu cách hoặc bút bấm: hiện tiếp hoặc sang slide. Đồng hồ nằm ở góc phải, bấm T để chạy<br>← : quay lại<br>F : toàn màn hình<br>T : chạy hoặc dừng đồng hồ · R : đặt lại đồng hồ<br>S : bảng điểm hai đội<br>N : quay chọn tên học sinh<br>A : gọi cả lớp chú ý<br>C : bắn pháo giấy khen lớp<br>H : mở hoặc đóng bảng này</div><button class="sun" data-ov="help">Đóng</button></div>
+<div id="dock"><button id="dprev">◀</button><button id="dnext">▶</button><button id="dfull">⛶ Full</button><button data-ov="score">🏆</button><button data-ov="namer">🎯</button><button data-ov="eyes">👀</button><button data-ov="help">?</button></div>
+<div id="num"></div>
+<canvas id="fx" width="1600" height="900"></canvas>
+</div>
+<script>const IMG={pa:'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'600'%20height%3D'400'%3E%3Crect%20width%3D'600'%20height%3D'400'%20fill%3D'%23f4f0ff'%20stroke%3D'%238b5cf6'%20stroke-width%3D'6'%20stroke-dasharray%3D'18%2012'%2F%3E%3Ctext%20x%3D'300'%20y%3D'190'%20font-family%3D'Segoe%20UI%2CArial'%20font-size%3D'38'%20font-weight%3D'700'%20text-anchor%3D'middle'%20fill%3D'%232b2350'%3EStudent's%20Book%20p.%2064%3C%2Ftext%3E%3Ctext%20x%3D'300'%20y%3D'250'%20font-family%3D'Segoe%20UI%2CArial'%20font-size%3D'28'%20text-anchor%3D'middle'%20fill%3D'%236b6391'%3EOpen%20your%20book%3C%2Ftext%3E%3C%2Fsvg%3E',pb:'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'600'%20height%3D'400'%3E%3Crect%20width%3D'600'%20height%3D'400'%20fill%3D'%23f4f0ff'%20stroke%3D'%238b5cf6'%20stroke-width%3D'6'%20stroke-dasharray%3D'18%2012'%2F%3E%3Ctext%20x%3D'300'%20y%3D'190'%20font-family%3D'Segoe%20UI%2CArial'%20font-size%3D'38'%20font-weight%3D'700'%20text-anchor%3D'middle'%20fill%3D'%232b2350'%3EStudent's%20Book%20p.%2064%3C%2Ftext%3E%3Ctext%20x%3D'300'%20y%3D'250'%20font-family%3D'Segoe%20UI%2CArial'%20font-size%3D'28'%20text-anchor%3D'middle'%20fill%3D'%236b6391'%3EOpen%20your%20book%3C%2Ftext%3E%3C%2Fsvg%3E',pc:'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'600'%20height%3D'400'%3E%3Crect%20width%3D'600'%20height%3D'400'%20fill%3D'%23f4f0ff'%20stroke%3D'%238b5cf6'%20stroke-width%3D'6'%20stroke-dasharray%3D'18%2012'%2F%3E%3Ctext%20x%3D'300'%20y%3D'190'%20font-family%3D'Segoe%20UI%2CArial'%20font-size%3D'38'%20font-weight%3D'700'%20text-anchor%3D'middle'%20fill%3D'%232b2350'%3EStudent's%20Book%20p.%2064%3C%2Ftext%3E%3Ctext%20x%3D'300'%20y%3D'250'%20font-family%3D'Segoe%20UI%2CArial'%20font-size%3D'28'%20text-anchor%3D'middle'%20fill%3D'%236b6391'%3EOpen%20your%20book%3C%2Ftext%3E%3C%2Fsvg%3E',pd:'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'600'%20height%3D'400'%3E%3Crect%20width%3D'600'%20height%3D'400'%20fill%3D'%23f4f0ff'%20stroke%3D'%238b5cf6'%20stroke-width%3D'6'%20stroke-dasharray%3D'18%2012'%2F%3E%3Ctext%20x%3D'300'%20y%3D'190'%20font-family%3D'Segoe%20UI%2CArial'%20font-size%3D'38'%20font-weight%3D'700'%20text-anchor%3D'middle'%20fill%3D'%232b2350'%3EStudent's%20Book%20p.%2064%3C%2Ftext%3E%3Ctext%20x%3D'300'%20y%3D'250'%20font-family%3D'Segoe%20UI%2CArial'%20font-size%3D'28'%20text-anchor%3D'middle'%20fill%3D'%236b6391'%3EOpen%20your%20book%3C%2Ftext%3E%3C%2Fsvg%3E',pe:'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'600'%20height%3D'400'%3E%3Crect%20width%3D'600'%20height%3D'400'%20fill%3D'%23f4f0ff'%20stroke%3D'%238b5cf6'%20stroke-width%3D'6'%20stroke-dasharray%3D'18%2012'%2F%3E%3Ctext%20x%3D'300'%20y%3D'190'%20font-family%3D'Segoe%20UI%2CArial'%20font-size%3D'38'%20font-weight%3D'700'%20text-anchor%3D'middle'%20fill%3D'%232b2350'%3EStudent's%20Book%20p.%2064%3C%2Ftext%3E%3Ctext%20x%3D'300'%20y%3D'250'%20font-family%3D'Segoe%20UI%2CArial'%20font-size%3D'28'%20text-anchor%3D'middle'%20fill%3D'%236b6391'%3EOpen%20your%20book%3C%2Ftext%3E%3C%2Fsvg%3E',pf:'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'600'%20height%3D'400'%3E%3Crect%20width%3D'600'%20height%3D'400'%20fill%3D'%23f4f0ff'%20stroke%3D'%238b5cf6'%20stroke-width%3D'6'%20stroke-dasharray%3D'18%2012'%2F%3E%3Ctext%20x%3D'300'%20y%3D'190'%20font-family%3D'Segoe%20UI%2CArial'%20font-size%3D'38'%20font-weight%3D'700'%20text-anchor%3D'middle'%20fill%3D'%232b2350'%3EStudent's%20Book%20p.%2064%3C%2Ftext%3E%3Ctext%20x%3D'300'%20y%3D'250'%20font-family%3D'Segoe%20UI%2CArial'%20font-size%3D'28'%20text-anchor%3D'middle'%20fill%3D'%236b6391'%3EOpen%20your%20book%3C%2Ftext%3E%3C%2Fsvg%3E',room:'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'600'%20height%3D'400'%3E%3Crect%20width%3D'600'%20height%3D'400'%20fill%3D'%23f4f0ff'%20stroke%3D'%238b5cf6'%20stroke-width%3D'6'%20stroke-dasharray%3D'18%2012'%2F%3E%3Ctext%20x%3D'300'%20y%3D'190'%20font-family%3D'Segoe%20UI%2CArial'%20font-size%3D'38'%20font-weight%3D'700'%20text-anchor%3D'middle'%20fill%3D'%232b2350'%3EStudent's%20Book%20p.%2065%3C%2Ftext%3E%3Ctext%20x%3D'300'%20y%3D'250'%20font-family%3D'Segoe%20UI%2CArial'%20font-size%3D'28'%20text-anchor%3D'middle'%20fill%3D'%236b6391'%3EOpen%20your%20book%3C%2Ftext%3E%3C%2Fsvg%3E'};
+/* Original hand-drawn icons, viewBox 0 0 200 200 */
+const K='stroke="#2b2350" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
+const R=(x,y,w,h,f,r=8)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${K}/>`;
+const C=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${K}/>`;
+const P=(d,f='none')=>`<path d="${d}" fill="${f}" ${K}/>`;
+const DOT=(x,y,r=5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#2b2350"/>`;
+const ICON={
+ bed:R(18,62,26,100,'#b07a4f')+R(156,100,26,62,'#b07a4f')+R(40,108,120,40,'#fff')+R(52,86,44,28,'#fff',12)+P('M88 108 H170 Q176 108 176 116 V142 H88 Z','#4dabf7')+P('M32 162 V176 M168 162 V176'),
+ pillow:P('M30 62 Q100 82 170 62 Q152 104 170 146 Q100 126 30 146 Q48 104 30 62 Z','#ffd8e4')+P('M62 92 Q100 100 138 92'),
+ blanket:P('M28 70 Q60 52 100 70 T172 70 V150 Q140 168 100 150 T28 150 Z','#8b5cf6')+P('M28 104 Q60 86 100 104 T172 104','none')+C(62,128,9,'#ffc53d')+C(138,128,9,'#ffc53d')+C(100,82,9,'#ffc53d'),
+ cupboard:R(42,22,116,150,'#d89b64')+P('M100 22 V172')+C(86,100,7,'#fff')+C(114,100,7,'#fff')+P('M56 176 V188 M144 176 V188'),
+ shelf:R(16,128,168,18,'#b07a4f',4)+P('M40 146 L40 176 L66 146 M160 146 L160 176 L134 146','#b07a4f')+R(34,66,22,62,'#ff6b6b',3)+R(58,54,22,74,'#12b5a5',3)+R(82,74,22,54,'#ffc53d',3)+C(143,106,22,'#4dabf7'),
+ 'toy box':C(72,78,24,'#ff6b6b')+R(98,48,40,40,'#ffc53d',4)+P('M132 90 L160 40 L172 90 Z','#12b5a5')+R(28,88,144,84,'#4dabf7')+R(20,82,160,22,'#8b5cf6')+`<text x="100" y="152" text-anchor="middle" font-size="34" font-weight="900" fill="#fff" font-family="Segoe UI">TOYS</text>`,
+ teddy:C(58,46,22,'#c98b55')+C(142,46,22,'#c98b55')+C(58,46,9,'#f3cfa5')+C(142,46,9,'#f3cfa5')+C(48,130,20,'#c98b55')+C(152,130,20,'#c98b55')+C(100,140,44,'#c98b55')+C(100,146,24,'#f3cfa5')+C(100,74,46,'#c98b55')+C(100,90,20,'#f3cfa5')+DOT(82,66)+DOT(118,66)+DOT(100,82,7)+P('M90 96 Q100 104 110 96')+C(66,176,18,'#c98b55')+C(134,176,18,'#c98b55'),
+ doll:C(58,66,20,'#5a3825')+C(142,66,20,'#5a3825')+C(100,62,42,'#5a3825')+C(100,72,32,'#ffdcc0')+P('M68 62 Q100 30 132 62 Q112 56 100 46 Q90 58 68 62 Z','#5a3825')+DOT(88,74)+DOT(112,74)+P('M90 88 Q100 96 110 88')+P('M100 104 L62 164 H138 Z','#ff6b6b')+P('M78 126 L50 140 M122 126 L150 140')+P('M84 164 V188 M116 164 V188'),
+ ball:C(100,104,70,'#ff6b6b')+P('M42 66 Q100 104 42 142 M158 66 Q100 104 158 142','none')+P('M48 60 Q100 90 152 60 Q100 20 48 60 Z','#ffc53d')+P('M48 148 Q100 118 152 148 Q100 190 48 148 Z','#4dabf7'),
+ kite:P('M100 14 L158 80 L100 146 L42 80 Z','#ffc53d')+P('M100 14 L158 80 L100 80 Z','#ff6b6b')+P('M42 80 L100 80 L100 146 Z','#12b5a5')+P('M100 146 q-26 14 0 26 q24 10 -4 24')+P('M78 164 l14 8 -14 8 Z M118 178 l-14 8 14 8 Z','#8b5cf6'),
+ book:P('M34 40 H152 Q166 40 166 54 V164 H48 Q34 164 34 150 Z','#12b5a5')+P('M34 150 Q34 138 48 138 H166')+R(62,62,74,34,'#fff',4)+P('M76 79 H122'),
+ car:P('M22 130 V102 Q24 92 40 90 L64 58 H132 L158 90 Q178 94 178 108 V130 Z','#ff6b6b')+P('M70 68 H96 V90 H54 Z M108 68 H128 L144 90 H108 Z','#cfeaff')+C(62,134,20,'#2b2350')+C(62,134,8,'#fff')+C(142,134,20,'#2b2350')+C(142,134,8,'#fff'),
+ pencil:P('M40 160 L52 120 L140 32 Q150 24 160 34 L168 42 Q176 52 168 60 L80 148 Z','#ffc53d')+P('M52 120 L80 148 M126 46 L154 74')+P('M40 160 L52 120 L80 148 Z','#f3cfa5')+DOT(45,155,6),
+ puzzle:P('M40 56 H80 Q68 24 100 24 Q132 24 120 56 H160 V96 Q192 84 192 116 Q192 148 160 136 V176 H40 V136 Q72 148 72 116 Q72 84 40 96 Z','#12b5a5'),
+ box:R(30,76,140,100,'#8b5cf6')+R(20,62,160,30,'#a78bfa')+R(86,62,28,114,'#ffc53d',0)+P('M100 62 C60 10 30 56 100 62 C170 56 140 10 100 62','#ffc53d'),
+ one:`<text x="100" y="150" text-anchor="middle" font-size="140">☝️</text>`,
+ five:`<text x="100" y="150" text-anchor="middle" font-size="140">🖐️</text>`
+};
+/* icon(name, size, count) */
+function icon(n,s=160,c=1){let one=`<svg viewBox="0 0 200 200" width="${s}" height="${s}">${ICON[n]}</svg>`;return one.repeat(c)}
+/* full bedroom scene 1000x600; items get data-w for click-to-label */
+function scene(o={}){
+ const g=(w,x,y,s)=>`<g class="it" data-w="${w}" transform="translate(${x} ${y}) scale(${s})"><rect width="200" height="200" fill="transparent"/>${ICON[w]}</g>`;
+ let h=`<svg viewBox="0 0 1000 600" class="scene" width="100%" height="100%"><rect width="1000" height="440" fill="#dff1ff"/><rect y="440" width="1000" height="160" fill="#f2d3a8"/><path d="M0 440 H1000" ${K}/>`
+ +R(380,50,190,150,'#fff')+`<rect x="392" y="62" width="166" height="126" fill="#9ad9ff"/><circle cx="520" cy="98" r="24" fill="#ffc53d"/><path d="M392 188 Q450 120 500 188 Z" fill="#7fd68a"/>`+P('M475 62 V188 M392 125 H558')
+ +`<ellipse cx="640" cy="545" rx="200" ry="44" fill="#ffd8e4" ${K}/>`;
+ h+=g('shelf',50,50,1.15)+g('teddy',95,48,.55)+g('doll',180,55,.52)
+  +g('cupboard',760,150,1.7)+g('bed',210,215,1.9)+g('pillow',305,315,.55)+g('blanket',430,335,.62)
+  +g('toy box',30,400,.95)+g('ball',600,440,.62)+g('kite',625,60,.85);
+ if(o.poster){h+=g('doll',250,255,.5)+g('doll',150,420,.5)+g('pillow',385,305,.5)+g('ball',270,455,.5)}
+ return h+'</svg>';
+}
+
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+/* ---------- sound ---------- */
+let AC;function tone(f,d=.15,when=0,type='sine',vol=.2){AC=AC||new AudioContext();AC.resume();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+when;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}
+const good=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.22,i*.09,'triangle'));
+const bad=()=>{tone(220,.25,0,'sawtooth',.12);tone(165,.35,.2,'sawtooth',.12)};
+const ding=()=>[880,880,1175].forEach((f,i)=>tone(f,.5,i*.35,'triangle',.3));
+function say(t){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),v=speechSynthesis.getVoices().filter(v=>v.lang.startsWith('en'));u.voice=v.find(x=>x.lang==='en-GB')||v[0]||null;u.lang='en-GB';u.rate=.8;speechSynthesis.speak(u)}
+/* ---------- words ---------- */
+const WORDS=[
+ ['bed','/bed/','BED','a big bed',"There's a bed.",'🙏 Hands under your cheek','You sleep on it.','giường'],
+ ['pillow','/ˈpɪləʊ/','PIL · low','two pillows','There are two pillows.','🤗 Hug a pillow','It is soft. You put your head on it.','gối'],
+ ['blanket','/ˈblæŋkɪt/','BLAN · ket','a warm blanket',"There's a blanket.",'⬆️ Pull it up to your chin','It keeps you warm in bed.','chăn'],
+ ['cupboard','/ˈkʌbəd/','CUP · board  (p is silent)','a cupboard for clothes',"There's a cupboard.",'🚪 Open two doors','You put your clothes in it.','tủ'],
+ ['shelf','/ʃelf/','SHELF','a shelf with books',"There's a shelf.",'📚 Put a book up high','You put books on it. It is on the wall.','kệ, giá'],
+ ['toy box','/ˈtɔɪ bɒks/','TOY box','two toy boxes','There are two toy boxes.','📦 Open a box lid','You put your toys in it.','thùng đồ chơi'],
+ ['teddy','/ˈtedi/','TED · dy','a teddy on the shelf',"There's a teddy.",'🧸 Hug a teddy','It is a soft toy bear.','gấu bông'],
+ ['doll','/dɒl/','DOLL','three dolls','There are three dolls.','👶 Rock a baby','It is a toy girl or boy.','búp bê'],
+ ['ball','/bɔːl/','BALL','two balls','There are two balls.','⛹️ Bounce a ball','It is round. You can kick it.','quả bóng'],
+ ['kite','/kaɪt/','KITE','a kite in the sky',"There's a kite.",'🪁 Pull a kite string','It flies in the wind.','cái diều']];
+$('#flash').outerHTML=WORDS.map((w,i)=>`<section class="slide" data-st="1" ${i===0?'data-t="360"':'data-keep'} data-word="${w[0]}"><h2>Word ${i+1}/10: <i>What's this?</i></h2>
+<div class="fc"><div class="card pic"><div class="float">${icon(w[0],460)}</div></div><div class="txt">
+<div class="f"><h3 class="w" data-say="${w[0]}">${w[0]} 🔊</h3><div class="ipa">${w[1]}</div><div class="syl">${w[2]}</div></div>
+<div class="f card ex" data-say="${w[4]}">“${w[4]}”</div><div class="f card act">Action: ${w[5]}</div></div></div></section>`).join('');
+/* ---------- templating ---------- */
+const deck=$('#deck');
+deck.innerHTML=deck.innerHTML.replace(/__img:(\w+)__/g,(m,n)=>IMG[n]).replace(/__([a-z ]+):(\d+)(?::(\d+))?__/g,(m,n,s,c)=>icon(n,+s,+(c||1)));
+$$('[data-scene]').forEach(e=>e.innerHTML=scene({poster:e.dataset.scene==='poster'}));
+const SIG=['one bed','four books','a cupboard','two dolls','one kite','three balls','a shelf','two pillows'];let sg=-1;
+$('#sigGo').onclick=()=>{sg=(sg+1)%SIG.length;$('#sigTxt').textContent=SIG[sg]+' ?'};
+/* race */
+const A=['bed','shelf','teddy','kite','blanket'],B=['pillow','cupboard','doll','ball','toy box'];
+$('#race').innerHTML=[A,B].map((t,i)=>`<div class="card team" style="border-color:${i?'var(--coral)':'var(--sky)'}"><h3>TEAM ${'AB'[i]}</h3><div class="pics">${t.map(w=>`<div class="pc">${icon(w,112)}<span>${w}</span></div>`).join('')}</div></div>`).join('');
+$('#raceKey').onclick=()=>$$('.team').forEach(t=>t.classList.toggle('key'));
+/* slap */
+const ORDER=['ball','cupboard','kite','bed','toy box','doll','blanket','shelf','pillow','teddy'];
+$('#slapGrid').innerHTML=ORDER.map(w=>`<div class="card" data-w="${w}">${icon(w,200)}</div>`).join('');
+let slapT=null,slapSay='',bag=[[],[],[]];
+$$('[data-round]').forEach(b=>b.onclick=()=>{const r=+b.dataset.round;if(!bag[r].length)bag[r]=shuffle(WORDS);const w=bag[r].pop();slapT=w[0];slapSay=r==0?w[0]:r==1?w[6]:w[4];$$('#slapGrid div').forEach(d=>d.classList.remove('yes','no'));$('#slapClue').textContent=r==0?'🔊 Listen!':'🔊 '+slapSay.replace(new RegExp(w[0]+'(es|s)?','i'),'___');say(slapSay)});
+$('#slapAgain').onclick=()=>say(slapSay);
+$$('#slapGrid div').forEach(d=>d.onclick=()=>{if(!slapT)return;if(d.dataset.w===slapT){d.classList.add('yes','pop');$('#slapClue').textContent='✅ '+slapT+'!';good();slapT=null}else{d.classList.add('no','wob');bad()}});
+/* explore */
+$$('#explore .it').forEach(g=>g.onclick=()=>{const b=g.getBoundingClientRect(),h=$('#explore').getBoundingClientRect(),k=h.width/$('#explore').offsetWidth;const t=document.createElement('div');t.className='tag';t.textContent=g.dataset.w;t.style.left=(b.left+b.width/2-h.left)/k+'px';t.style.top=(b.top+b.height/2-h.top)/k+'px';$('#explore').append(t);say(g.dataset.w)});
+/* TPR */
+let tpr=[],cur;
+$('#tprNext').onclick=()=>{if(!tpr.length)tpr=shuffle(WORDS);cur=tpr.pop();$('#tprPic').innerHTML=icon(cur[0],220);$('#tprWord').textContent=cur[0];$('#tprAct').textContent=cur[5];$('#tprAct').style.visibility='hidden';$('#tprWord').classList.remove('pop');void $('#tprWord').offsetWidth;$('#tprWord').classList.add('pop');say(cur[0])};
+$('#tprShow').onclick=()=>$('#tprAct').style.visibility='visible';
+/* boxes, picks, speak */
+$('#mbox').onclick=e=>{const m=$('#mbox');m.classList.remove('wob');void m.offsetWidth;m.classList.add('wob');for(let i=0;i<8;i++)tone(120+Math.random()*200,.07,i*.08,'square',.12)};
+$$('.pick').forEach(p=>p.onclick=()=>{p.classList.add(+p.dataset.ok?'yes':'no','pop');+p.dataset.ok?good():bad()});
+document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s&&!s.classList.contains('mys'))say(s.dataset.say)});
+/* sentence strips */
+const STR=[["There's a bed.",0],["There are two pillows.",1],["There are three dolls.",1],["There's a cupboard.",0],["There are two balls.",1],["There's a teddy.",0]];
+$('#strips').innerHTML=STR.map(s=>`<div class="strip" data-c="${s[1]}">${s[0].replace("There's","There<b class='hl'>'s</b>").replace(/are (\w+) (\w+)s\./,"<b class='hl'>are</b> $1 $2<b class='hl'>s</b>.")}</div>`).join('');
+function moveStrip(d){$('#col'+d.dataset.c).append(d);d.classList.add('pop');tone(660,.12)}
+$$('.strip').forEach(d=>d.onclick=()=>moveStrip(d));
+/* finger check */
+const FG=[['kite',1,"There's a kite."],['book',4,'There are four books.'],['cupboard',1,"There's a cupboard."],['ball',2,'There are two balls.'],['teddy',1,"There's a teddy."],['car',3,'There are three cars.'],['pillow',2,'There are two pillows.'],['puzzle',1,"There's a puzzle."]];
+let fg=0;
+$('#fgShow').onclick=()=>{const a=$('#fgAns');a.style.visibility='visible';say(FG[fg][2])};
+$('#fgNext').onclick=()=>{fg=(fg+1)%FG.length;const[w,n,s]=FG[fg];$('#fgPic').innerHTML=icon(w,240,n);$('#fgAns').textContent=(n>1?'🖐️ ':'☝️ ')+s;$('#fgAns').style.visibility='hidden'};
+/* chant */
+let chantTimers=[];
+function stopChant(){chantTimers.forEach(clearTimeout);chantTimers=[];$$('#chant p').forEach(p=>p.classList.remove('on'))}
+$('#chantGo').onclick=()=>{stopChant();const beat=.5,lines=$$('#chant p');for(let r=0;r<2;r++)lines.forEach((p,i)=>{const t0=(r*4+i)*beat*4;for(let b=0;b<4;b++){tone(b%2?180:90,.14,t0+b*beat,b%2?'square':'sine',b%2?.08:.5);tone([523,659,784,659][b],.2,t0+b*beat,'triangle',.08)}chantTimers.push(setTimeout(()=>{lines.forEach(x=>x.classList.remove('on'));p.classList.add('on')},t0*1000))});chantTimers.push(setTimeout(stopChant,32*beat*1000))};
+/* basket */
+const BC=[['bed',1,"There's a bed."],['book',8,'There are eight books.'],['pillow',2,'There are two pillows.'],['cupboard',1,"There's a cupboard."],['pencil',5,'There are five pencils.'],['car',10,'There are ten cars.'],['doll',1,"There's a doll."],['puzzle',6,'There are six puzzles.'],['shelf',1,"There's a shelf."],['blanket',1,"There's a blanket."],['kite',1,"There's one kite."],['toy box',2,'There are two toy boxes.'],['ball',1,"There's a ball."]];
+const bcs=shuffle(BC);let sel=null;
+$('#cards').innerHTML=bcs.map((c,i)=>`<div class="bc" data-i="${i}">${i+1}</div>`).join('')+`<div class="bc" style="background:none;box-shadow:none;font-size:70px">🏁</div>`;
+$$('.bc[data-i]').forEach(d=>d.onclick=()=>{const[w,n]=bcs[d.dataset.i];$$('.bc').forEach(x=>x.classList.remove('sel'));sel=d;d.classList.add('open','sel','pop');const s=n>6?38:n>3?44:n>1?70:120;d.innerHTML=`<div>${icon(w,s,n)}</div>`;$('#picked').textContent='Say it: ___ '+(n>1?w.replace('toy box','toy boxe')+'s':w)+' ('+n+')';tone(600,.1)});
+$$('.basket').forEach(b=>b.onclick=()=>{if(!sel)return;const c=bcs[sel.dataset.i];if((c[1]>1?1:0)===+b.dataset.b){good();$('#picked').textContent='✅ '+c[2];say(c[2]);const s=$('span',b);s.textContent=+s.textContent+1;sel.classList.remove('sel');sel.classList.add('used');sel=null}else{bad();b.classList.remove('wob');void b.offsetWidth;b.classList.add('wob');$('#picked').textContent='🤔 One, or two or more?'}});
+/* word bank */
+$('#bank').innerHTML=[...ORDER,'book','car','pencil','puzzle'].map(w=>`<div data-say="${w}">${icon(w,110)}<br>${w}</div>`).join('');
+/* memory */
+$('#memPic').innerHTML=scene();let memI;
+function memShow(n){clearInterval(memI);const c=$('#memCover');c.classList.add('look');let t=n;$('#memTxt').textContent=t;memI=setInterval(()=>{t--;$('#memTxt').textContent=t;tone(800,.06);if(t<=0){clearInterval(memI);c.classList.remove('look');$('#memTxt').textContent='What can you remember?';ding()}},1000)}
+$('#memGo').onclick=()=>memShow(10);$('#memBack').onclick=()=>memShow(5);
+/* ---------- engine ---------- */
+const slides=$$('.slide'),STAGES=['1 Warm-up','2 Words','3 Race','4 Slap','5 Grammar','6 Ex.1','7 Basket','8 Ex.3','9 My room','10 Memory','11 Exit'];
+let at=0;
+function frags(){return $$('.f',slides[at])}
+function go(i,back){i=Math.max(0,Math.min(slides.length-1,i));slides[at].classList.remove('on');at=i;const s=slides[at];s.classList.add('on');
+ $$('.f',s).forEach(f=>f.classList.toggle('show',!!back));
+ const st=+s.dataset.st;$('#bar').innerHTML=at==0||s.hasAttribute('data-party')?'':STAGES.map((n,k)=>`<span class="chip ${k==st?'on':k<st?'done':''}">${n}</span>`).join('');
+ $('#num').textContent=(at+1)+' / '+slides.length;stopChant();clearInterval(memI);if(window.speechSynthesis)speechSynthesis.cancel();
+ if(s.id!=='mem'){$('#memCover').classList.remove('look');}
+ if(!s.hasAttribute('data-keep'))setTimer(+s.dataset.t||0);location.replace('#'+(at+1));if(s.hasAttribute('data-party'))confetti()}
+function next(){const s=slides[at],f=frags().find(x=>!x.classList.contains('show'));
+ if(f){f.classList.add('show');if(f.dataset.cls==='strips'){$$('.strip',s).forEach((d,i)=>setTimeout(()=>moveStrip(d),i*250));$$('.colname',s).forEach(c=>c.classList.add('show'))}
+  const w=s.dataset.word;if(w&&f===frags()[0])say(w)}else go(at+1)}
+function prev(){const f=frags().filter(x=>x.classList.contains('show')).pop();if(f&&!f.dataset.cls)f.classList.remove('show');else go(at-1,true)}
+/* timer */
+let T={total:0,left:0,run:null};
+function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function draw(){const el=$('#timer'),r=T.total?T.left/T.total:0;$('b',el).textContent=fmt(T.left);const c=$('#arc');c.style.strokeDashoffset=377*(1-r);c.style.stroke=r>.5?'var(--teal)':r>.2?'var(--sun)':'var(--coral)';el.classList.toggle('low',!!T.run&&T.left<=10&&T.left>0);$('small',el).textContent=T.run?'PAUSE':'START'}
+function setTimer(s){clearInterval(T.run);T={total:s,left:s,run:null};$('#timer').style.display=s?'block':'none';$('#timer').classList.remove('end','low');if(s)draw()}
+function toggleTimer(){if(!T.total)return;if(T.run){clearInterval(T.run);T.run=null}else{if(!T.left)T.left=T.total;$('#timer').classList.remove('end');tone(1000,.15);T.run=setInterval(()=>{T.left--;if(T.left<=5&&T.left>0)tone(900,.08);if(T.left<=0){clearInterval(T.run);T.run=null;ding();$('#timer').classList.add('end')}draw()},1000)}draw()}
+$('#timer').onclick=toggleTimer;$$('.go').forEach(b=>b.onclick=()=>{if(!T.run)toggleTimer()});
+/* overlays */
+const overlay=id=>{const o=$('#'+id),on=!o.classList.contains('on');$$('.ov').forEach(x=>x.classList.remove('on'));if(on)o.classList.add('on');if(on&&id==='eyes'){say('one, two, three, eyes on me');ding()}};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('ur13_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('ur13_'+k,JSON.stringify(v))}catch{}}};
+let score=store.get('score',[0,0]);const PRIZE=['bed','pillow','teddy','ball','shelf','kite','doll','cupboard','toy box','blanket','book','car'];
+function rooms(){score.forEach((n,i)=>$('#room'+i).innerHTML=`<h3>TEAM ${'AB'[i]}: ${n}</h3>`+Array.from({length:n},(_,k)=>icon(PRIZE[k%12],n>12?70:112)).join(''));store.set('score',score)}
+window.point=(t,d)=>{score[t]=Math.max(0,score[t]+d);d>0?good():0;rooms()};window.resetScore=()=>{score=[0,0];rooms()};rooms();
+const nm=$('#names');nm.value=store.get('names',[]).join('\n');nm.oninput=()=>store.set('names',nm.value.split('\n'));
+let pool=[];nm.addEventListener('change',()=>pool=[]);
+window.pickName=()=>{const all=nm.value.split('\n').map(x=>x.trim()).filter(Boolean);const list=all.length?all:Array.from({length:10},(_,i)=>'Number '+(i+1));if(!pool.length)pool=shuffle(list);const win=pool.pop();let n=0;const spin=setInterval(()=>{$('#who').textContent=list[n%list.length];tone(500+n*20,.05);if(++n>18){clearInterval(spin);$('#who').textContent=win;good()}},80)};
+/* confetti */
+function confetti(){const c=$('#fx'),x=c.getContext('2d'),P=Array.from({length:180},()=>({x:Math.random()*1600,y:-Math.random()*900,v:3+Math.random()*5,a:Math.random()*7,c:['#ffc53d','#12b5a5','#fff','#4dabf7','#ff6b6b'][Math.random()*5|0]}));let n=0;(function f(){x.clearRect(0,0,1600,900);P.forEach(p=>{p.y+=p.v;p.a+=.1;x.fillStyle=p.c;x.fillRect(p.x+Math.sin(p.a)*20,p.y,14,8+6*Math.cos(p.a))});if(++n<320)requestAnimationFrame(f);else x.clearRect(0,0,1600,900)})();good()}
+/* keys */
+function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);$('#stage').style.transform=`translate(-50%,-50%) scale(${k})`}
+addEventListener('resize',fit);fit();
+const full=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA'){if(e.key==='Escape')e.target.blur();return}const k=e.key.toLowerCase();
+ if(['arrowright','pagedown',' ','enter'].includes(k)){e.preventDefault();next()}else if(['arrowleft','pageup','backspace'].includes(k)){e.preventDefault();prev()}
+ else if(k==='home')go(0);else if(k==='end')go(slides.length-1);
+ else if(k==='t'||k==='.')toggleTimer();else if(k==='r')setTimer(T.total);else if(k==='f')full();else if(k==='s')overlay('score');else if(k==='a')overlay('eyes');else if(k==='n')overlay('namer');else if(k==='h')overlay('help');else if(k==='c')confetti();else if(k==='escape')$$('.ov').forEach(x=>x.classList.remove('on'))});
+/* buttons must not keep focus, so Space / clicker keeps working */
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.blur()});
+$$('[data-ov]').forEach(b=>b.onclick=()=>overlay(b.dataset.ov));$('#dfull').onclick=full;$('#dprev').onclick=prev;$('#dnext').onclick=next;
+const start=parseInt(location.hash.slice(1))||1;go(start-1,location.search==='?all');
+if(location.search==='?all'){$$('.strip').forEach(moveStrip);$$('*').forEach(e=>e.style.animation='none')}
+</script>
+</body></html>
