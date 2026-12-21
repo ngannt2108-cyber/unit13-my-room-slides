@@ -318,7 +318,7 @@ figure img{max-width:100%;height:225px;object-fit:contain}figcaption{font:900 34
 
 <!-- STEP 10: Memory Flash, 2 min -->
 <section class="slide" data-st="9" data-t="120">
- <h2>Memory <i>Flash</i> ⚡</h2><p class="sub">Look for 10 seconds. Then say what you remember in full sentences.</p>
+ <h2>Memory <i>Flash</i> ⚡</h2><p class="sub">Look for 30 seconds. Then say what you remember in full sentences.</p>
  <div class="card" style="width:960px;height:520px;margin:10px auto 0;overflow:hidden;position:relative" id="mem">
   <div id="memPic" style="height:100%"></div>
   <div id="memCover"><div id="memTxt" class="fun">Ready?</div><button class="sun" id="memGo">▶ Look!</button> <button class="teal" id="memBack">Show again</button></div>
@@ -416,6 +416,20 @@ function scene(o={}){
  return h+'</svg>';
 }
 
+/* second bedroom, only for Memory Flash: different layout and numbers */
+function scene2(){
+ const g=(n,x,y,sx,sy=sx)=>`<g transform="translate(${x} ${y}) scale(${sx} ${sy})">${ICON[n]}</g>`;
+ let h=`<svg viewBox="0 0 1000 600" class="scene" width="100%" height="100%"><rect width="1000" height="440" fill="#ffeaf1"/><rect y="440" width="1000" height="160" fill="#e9c99c"/><path d="M0 440 H1000" ${K}/>`
+ +R(320,60,170,140,'#fff')+`<rect x="332" y="72" width="146" height="116" fill="#9ad9ff"/><circle cx="366" cy="104" r="20" fill="#ffc53d"/><path d="M332 188 Q400 125 478 188 Z" fill="#7fd68a"/>`+P('M405 72 V188 M332 130 H478')
+ +`<ellipse cx="430" cy="538" rx="220" ry="46" fill="#cdeeff" ${K}/>`;
+ h+=g('kite',505,40,.65)+DOT(570,49,6)+g('kite',625,90,.65)+DOT(690,99,6);
+ h+=P('M770 225 V262 L804 225 M950 225 V262 L916 225','#b07a4f')+R(750,210,225,18,'#b07a4f',4)+g('teddy',755,103,.55)+g('teddy',862,103,.55);
+ h+=g('cupboard',10,150,1.7)+g('doll',130,93,.5);
+ h+=`<g transform="translate(960 215) scale(-1.9 1.9)">${R(18,62,26,100,'#b07a4f')+R(156,100,26,62,'#b07a4f')+R(40,108,120,40,'#fff')+P('M32 162 V176 M168 162 V176')}</g>`;
+ h+=g('blanket',594,356,.85,.78)+g('pillow',740,363,.45)+g('pillow',804,363,.45)+g('pillow',772,338,.45);
+ h+=g('toy box',270,422,.8)+g('toy box',420,422,.8)+g('ball',40,478,.5)+g('ball',170,488,.5)+g('ball',690,490,.5);
+ return h+'</svg>';
+}
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
 /* ---------- sound ---------- */
@@ -474,9 +488,9 @@ function stopChant(){chantTimers.forEach(clearTimeout);chantTimers=[];$$('#chant
 /* word bank */
 $('#bank').innerHTML=[...ORDER,'book','car','pencil','puzzle'].map(w=>`<div data-say="${w}">${icon(w,110)}<br>${w}</div>`).join('');
 /* memory */
-$('#memPic').innerHTML=scene();let memI;
+$('#memPic').innerHTML=scene2();let memI;
 function memShow(n){clearInterval(memI);const c=$('#memCover');c.classList.add('look');let t=n;$('#memTxt').textContent=t;memI=setInterval(()=>{t--;$('#memTxt').textContent=t;tone(800,.06);if(t<=0){clearInterval(memI);c.classList.remove('look');$('#memTxt').textContent='What can you remember?';ding()}},1000)}
-$('#memGo').onclick=()=>memShow(10);$('#memBack').onclick=()=>memShow(5);
+$('#memGo').onclick=()=>memShow(30);$('#memBack').onclick=()=>memShow(5);
 /* ---------- engine ---------- */
 const slides=$$('.slide'),STAGES=['1 Warm-up','2 Words','3 Race','4 Slap','5 Grammar','6 Ex.1','7 Basket','8 Ex.3','9 My room','10 Memory','11 Exit'];
 let at=0;
