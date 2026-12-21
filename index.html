@@ -145,18 +145,13 @@ figure img{max-width:100%;height:225px;object-fit:contain}figcaption{font:900 34
   <div class="card center rule f"><b>👂</b><h3>Listen to friends</h3><p>One voice at a time</p></div>
   <div class="card center rule f"><b>💛</b><h3>Mistakes are OK</h3><p>Try again!</p></div>
  </div>
- <div class="f card center" style="margin-top:40px;padding:30px;font-size:46px;font-weight:900">Teacher: <span style="color:var(--coral)">“1, 2, 3, eyes on me!”</span> &nbsp; Class: <span style="color:var(--teal)">“1, 2, eyes on you!”</span></div>
 </section>
 
 <section class="slide" data-st="0" data-t="180">
- <h2>Mystery <i>Box</i> 🎁</h2><p class="sub">Listen, touch and guess. “It's a …!”</p>
- <div class="row" style="margin-top:50px;justify-content:center;align-items:center">
-  <div id="mbox" style="cursor:pointer" class="float">__box:330__</div>
-  <div class="f card mys" data-say="It's a ball">__ball:230__<h3>It's a ball!</h3></div>
-  <div class="f card mys" data-say="It's a teddy">__teddy:230__<h3>It's a teddy!</h3></div>
-  <div class="f card mys" data-say="It's a pillow">__pillow:230__<h3>It's a pillow!</h3></div>
- </div>
- <p class="center" style="font-size:30px;font-weight:700;margin-top:44px">Click the box to shake it 👆</p>
+ <p class="sub" style="font-size:40px;font-weight:900;color:var(--coral);letter-spacing:2px">WARM UP</p>
+ <h2 style="font-size:96px;text-align:center;margin-top:10px">Mystery <i>Box</i></h2>
+ <div class="center" style="margin-top:40px"><div id="mbox" style="cursor:pointer;display:inline-block" class="float">__box:400__</div></div>
+ <p class="center fun" style="font-size:58px;margin-top:40px">Listen! What's in my box? Let's guess!</p>
 </section>
 
 <section class="slide" data-st="0" data-t="60">
@@ -178,13 +173,7 @@ figure img{max-width:100%;height:225px;object-fit:contain}figcaption{font:900 34
  <div class="card" style="width:1180px;height:640px;margin:14px auto 0;overflow:hidden;position:relative" id="explore" data-scene></div>
 </section>
 
-<section class="slide" data-st="1" data-keep>
- <h2>Quick <i>check</i> 🕺</h2><p class="sub">Teacher does an action: say the word. Teacher says a word: do the action.</p>
- <div class="card center" style="height:470px;margin-top:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
-  <div id="tprPic">__box:220__</div><h3 id="tprWord" style="font-size:100px">Ready?</h3><p id="tprAct" style="font-size:36px;font-weight:700;color:#6b6391;visibility:hidden">&nbsp;</p>
- </div>
- <div class="center" style="margin-top:28px"><button class="coral" id="tprNext">🎲 Next word</button> <button class="teal" id="tprShow">👀 Show action</button></div>
-</section>
+
 
 <!-- STEP 3: Picture-to-Word Race, 3 min -->
 <section class="slide" data-st="2" data-t="180">
@@ -219,12 +208,7 @@ figure img{max-width:100%;height:225px;object-fit:contain}figcaption{font:900 34
  </div>
 </section>
 
-<section class="slide" data-st="4" data-keep>
- <h2>Sort the <i>sentences</i> 🧩</h2><p class="sub">Work in pairs. Which column? Click a sentence to move it.</p>
- <div id="strips"></div>
- <div class="row" style="margin-top:26px"><div class="card col" id="col0"><h3 class="f colname">ONE thing</h3></div><div class="card col" id="col1"><h3 class="f colname" style="background:var(--coral)">TWO or more</h3></div></div>
- <span class="f" data-cls="strips"></span>
-</section>
+
 
 <section class="slide" data-st="4" data-keep>
  <h2>You found the <i>rule</i>! 💡</h2><p class="sub">Open your book, page 64. Read the speech bubble and the rule box.</p>
@@ -243,11 +227,7 @@ figure img{max-width:100%;height:225px;object-fit:contain}figcaption{font:900 34
  </div>
 </section>
 
-<section class="slide" data-st="4" data-keep style="background:linear-gradient(135deg,#2b2350,#6d4bd1);color:#fff">
- <h2>Clap and <i style="color:var(--sun)">chant</i>! 🎵</h2>
- <div id="chant"><p>There's a bed, a bed, a bed!</p><p>There are two balls, two balls, two balls!</p><p>There's a kite, a kite, a kite!</p><p>There are three dolls, three dolls, three dolls!</p></div>
- <div class="center"><button class="sun" id="chantGo">▶ Play the beat</button></div>
-</section>
+
 
 <!-- STEP 6: Ex. 1, 3 min (2 min work + 1 min check) -->
 <section class="slide" data-st="5" data-t="120">
@@ -270,12 +250,26 @@ figure img{max-width:100%;height:225px;object-fit:contain}figcaption{font:900 34
 
 <!-- STEP 7: Basket Race (Ex. 2), 5 min = 4 min game + 1 min writing -->
 <section class="slide" data-st="6" data-t="240">
- <h2>Practice 4: <i>Basket Race</i> 🧺</h2><p class="sub">Group A and B take turns. Pick a card, say the full sentence, choose the basket. Class: 👍 or 👎</p>
- <div id="cards"></div>
- <div class="row" style="justify-content:center;margin-top:24px">
-  <div class="basket" data-b="0">THERE'S <span>0</span></div>
-  <div id="picked" class="card center">Click a card</div>
-  <div class="basket" data-b="1" style="background:var(--coral)">THERE ARE <span>0</span></div>
+ <h2>Practice 4: <i>Basket Race</i></h2><p class="sub">Work in groups. Put each picture card in the correct basket.</p>
+ <div class="row" style="margin-top:80px;justify-content:center;gap:140px">
+<svg width="560" height="500" viewBox="0 0 560 500">
+ <path d="M130 200 C130 20 430 20 430 200" fill="none" stroke="#8a5a2b" stroke-width="28" stroke-linecap="round"/>
+ <path d="M50 205 L510 205 L455 465 Q450 485 425 485 L135 485 Q110 485 105 465 Z" fill="#d9a05b" stroke="#2b2350" stroke-width="8" stroke-linejoin="round"/>
+ <path d="M75 270 H485 M88 335 H472 M101 400 H459" stroke="#8a5a2b" stroke-width="10" fill="none"/>
+ <path d="M130 215 L165 478 M205 215 L222 478 M280 215 V478 M355 215 L338 478 M430 215 L395 478" stroke="#8a5a2b" stroke-width="10" fill="none"/>
+ <rect x="30" y="182" width="500" height="46" rx="22" fill="#b97f3f" stroke="#2b2350" stroke-width="8"/>
+ <rect x="95" y="285" width="370" height="120" rx="26" fill="#12b5a5" stroke="#2b2350" stroke-width="8"/>
+ <text x="280" y="368" text-anchor="middle" font-family="Segoe UI" font-weight="900" font-size="68" fill="#fff">There is</text>
+</svg>
+<svg width="560" height="500" viewBox="0 0 560 500">
+ <path d="M130 200 C130 20 430 20 430 200" fill="none" stroke="#8a5a2b" stroke-width="28" stroke-linecap="round"/>
+ <path d="M50 205 L510 205 L455 465 Q450 485 425 485 L135 485 Q110 485 105 465 Z" fill="#d9a05b" stroke="#2b2350" stroke-width="8" stroke-linejoin="round"/>
+ <path d="M75 270 H485 M88 335 H472 M101 400 H459" stroke="#8a5a2b" stroke-width="10" fill="none"/>
+ <path d="M130 215 L165 478 M205 215 L222 478 M280 215 V478 M355 215 L338 478 M430 215 L395 478" stroke="#8a5a2b" stroke-width="10" fill="none"/>
+ <rect x="30" y="182" width="500" height="46" rx="22" fill="#b97f3f" stroke="#2b2350" stroke-width="8"/>
+ <rect x="95" y="285" width="370" height="120" rx="26" fill="#ff6b6b" stroke="#2b2350" stroke-width="8"/>
+ <text x="280" y="368" text-anchor="middle" font-family="Segoe UI" font-weight="900" font-size="68" fill="#fff">There are</text>
+</svg>
  </div>
 </section>
 
@@ -309,39 +303,18 @@ figure img{max-width:100%;height:225px;object-fit:contain}figcaption{font:900 34
 
 <!-- STEP 9: Production, 8 min = draw 2 + write 3 + share 2 + gallery and feedback 1 -->
 <section class="slide" data-st="8" data-t="120">
- <h2>Your turn: <i>My Bedroom</i> 🎨</h2><p class="sub">Your bedroom OR your dream bedroom. Quick, simple pictures.</p>
+ <h2>Your turn: <i>My Bedroom</i> 🎨</h2><p class="sub">Your bedroom OR your dream bedroom. Stick the pictures.</p>
  <div class="row" style="margin-top:36px">
-  <div class="card center" style="width:640px;padding:30px"><h3 style="font-size:52px">STEP 1: DRAW</h3><p style="font-size:34px;margin:14px 0">Draw <b>5 things</b>.<br>Draw one thing <b>more than once</b>.</p><div style="border:6px dashed var(--sky);border-radius:26px;height:300px;display:grid;place-items:center;font-size:90px">✏️ 🖍️</div></div>
+  <div class="card center" style="width:640px;padding:30px"><h3 style="font-size:52px">STEP 1: STICK</h3><p style="font-size:34px;margin:14px 0">Stick <b>5 things</b>.<br>Stick one thing <b>more than once</b>.</p><div style="border:6px dashed var(--sky);border-radius:26px;height:300px;display:grid;place-items:center;font-size:90px">&#9986;&#65039; &#129513;</div></div>
   <div class="card" style="flex:1;padding:36px"><h3 style="font-size:40px;margin-bottom:18px">Word bank</h3><div id="bank"></div></div>
  </div>
 </section>
 
-<section class="slide" data-st="8" data-t="180">
- <h2>Step 2: <i>Write 5 sentences</i> ✏️</h2><p class="sub">Use at least one There's <b>and</b> one There are. Fast finishers: add in / on / under.</p>
- <div class="row" style="margin-top:34px">
-  <div class="card paper" style="width:760px"><p>1. This is my room. There's ______</p><p>2. There are ______________</p><p>3. There's / There are ______</p><p>4. There's / There are ______</p><p>5. I love my room!</p></div>
-  <div class="card paper f" style="flex:1;background:#fff6d6"><h3>Example</h3><p>This is my room. <b>There's</b> a big bed.</p><p><b>There are</b> two pillow<b class="s">s</b> on the bed.</p><p><b>There's</b> a cupboard and a shelf.</p><p><b>There are</b> three doll<b class="s">s</b> on the shelf.</p><p>I love my room!</p></div>
- </div>
-</section>
 
-<section class="slide" data-st="8" data-t="120">
- <h2>Share in <i>groups of 3</i> 👫</h2><p class="sub">Groups of 3, 3 and 4.</p>
- <div class="row" style="margin-top:56px">
-  <div class="card center rule"><b>🗣️</b><h3>Read</h3><p>Read your paragraph to your group.</p></div>
-  <div class="card center rule"><b>👂</b><h3>Listen & count</h3><p>How many things?</p></div>
-  <div class="card center rule"><b>✅</b><h3>Check</h3><p>Look at the success checklist.</p></div>
- </div>
- <div class="card center" style="margin-top:40px;padding:26px;font-size:34px;font-weight:800">✅ 5 things drawn &nbsp; ✅ 5 sentences &nbsp; ✅ There's + There are with <span class="s">-s</span> &nbsp; ✅ spelling of the 10 words</div>
-</section>
 
-<section class="slide" data-st="8" data-t="60">
- <h2>Gallery <i>walk</i> ⭐</h2><p class="sub">Tape your worksheet on the board or the wall. Walk around and read.</p>
- <div class="row" style="margin-top:56px">
-  <div class="card center rule"><b>🖼️</b><h3>Stick</h3><p>Tape your worksheet up.</p></div>
-  <div class="card center rule"><b>🚶</b><h3>Walk & read</h3><p>Read your classmates' paragraphs.</p></div>
-  <div class="card center rule"><b>⭐</b><h3>One star</h3><p>Put 1 star on the bedroom you like best.</p></div>
- </div>
-</section>
+
+
+
 
 <!-- STEP 10: Memory Flash, 2 min -->
 <section class="slide" data-st="9" data-t="120">
@@ -421,16 +394,25 @@ const ICON={
 };
 /* icon(name, size, count) */
 function icon(n,s=160,c=1){let one=`<svg viewBox="0 0 200 200" width="${s}" height="${s}">${ICON[n]}</svg>`;return one.repeat(c)}
-/* full bedroom scene 1000x600; items get data-w for click-to-label */
+/* full bedroom scene 1000x600; everything rests on the floor, the bed, the shelf or a nail */
 function scene(o={}){
- const g=(w,x,y,s)=>`<g class="it" data-w="${w}" transform="translate(${x} ${y}) scale(${s})"><rect width="200" height="200" fill="transparent"/>${ICON[w]}</g>`;
+ const g=(w,x,y,sx,sy=sx)=>`<g class="it" data-w="${w}" transform="translate(${x} ${y}) scale(${sx} ${sy})"><rect width="200" height="200" fill="transparent"/>${ICON[w]}</g>`;
  let h=`<svg viewBox="0 0 1000 600" class="scene" width="100%" height="100%"><rect width="1000" height="440" fill="#dff1ff"/><rect y="440" width="1000" height="160" fill="#f2d3a8"/><path d="M0 440 H1000" ${K}/>`
  +R(380,50,190,150,'#fff')+`<rect x="392" y="62" width="166" height="126" fill="#9ad9ff"/><circle cx="520" cy="98" r="24" fill="#ffc53d"/><path d="M392 188 Q450 120 500 188 Z" fill="#7fd68a"/>`+P('M475 62 V188 M392 125 H558')
- +`<ellipse cx="640" cy="545" rx="200" ry="44" fill="#ffd8e4" ${K}/>`;
- h+=g('shelf',50,50,1.15)+g('teddy',95,48,.55)+g('doll',180,55,.52)
-  +g('cupboard',760,150,1.7)+g('bed',210,215,1.9)+g('pillow',305,315,.55)+g('blanket',430,335,.62)
-  +g('toy box',30,400,.95)+g('ball',600,440,.62)+g('kite',625,60,.85);
- if(o.poster){h+=g('doll',250,255,.5)+g('doll',150,420,.5)+g('pillow',385,305,.5)+g('ball',270,455,.5)}
+ +`<ellipse cx="640" cy="538" rx="215" ry="46" fill="#ffd8e4" ${K}/>`;
+ /* wall shelf: books on the left, room for the teddy and one doll */
+ h+=`<g class="it" data-w="shelf"><rect x="50" y="197" width="272" height="30" fill="transparent"/>`+P('M80 215 V252 L116 215 M292 215 V252 L256 215','#b07a4f')+R(66,127,24,70,'#ff6b6b',3)+R(90,113,24,84,'#12b5a5',3)+R(114,137,24,60,'#ffc53d',3)+R(50,197,272,20,'#b07a4f',4)+`</g>`;
+ h+=g('teddy',132,90,.55)+g('doll',222,99,.52)
+  /* furniture stands on the floor */
+  +g('cupboard',722,150,1.7)
+  /* bed without its own drawn pillow, so the pillow count is exact */
+  +`<g class="it" data-w="bed" transform="translate(210 215) scale(1.9)">${R(18,62,26,100,'#b07a4f')+R(156,100,26,62,'#b07a4f')+R(40,108,120,40,'#fff')+P('M32 162 V176 M168 162 V176')}</g>`
+  +g('blanket',396,356,1,.78)
+  +g('pillow',283,363,.48)
+  +g('toy box',8,398,.95)+g('ball',610,436,.6)
+  /* kite hangs from a nail */
+  +g('kite',625,60,.85)+DOT(710,70,6);
+ if(o.poster){h+=g('pillow',345,363,.48)+g('doll',842,93,.5)+g('doll',172,462,.5)+g('ball',728,462,.52)}
  return h+'</svg>';
 }
 
@@ -457,7 +439,7 @@ const WORDS=[
 $('#flash').outerHTML=WORDS.map((w,i)=>`<section class="slide" data-st="1" ${i===0?'data-t="360"':'data-keep'} data-word="${w[0]}"><h2>Word ${i+1}/10: <i>What's this?</i></h2>
 <div class="fc"><div class="card pic"><div class="float">${icon(w[0],460)}</div></div><div class="txt">
 <div class="f"><h3 class="w" data-say="${w[0]}">${w[0]} 🔊</h3><div class="ipa">${w[1]}</div><div class="syl">${w[2]}</div></div>
-<div class="f card ex" data-say="${w[4]}">“${w[4]}”</div><div class="f card act">Action: ${w[5]}</div></div></div></section>`).join('');
+<div class="f card ex" data-say="${w[4]}">“${w[4]}”</div></div></div></section>`).join('');
 /* ---------- templating ---------- */
 const deck=$('#deck');
 deck.innerHTML=deck.innerHTML.replace(/__img:(\w+)__/g,(m,n)=>IMG[n]).replace(/__([a-z ]+):(\d+)(?::(\d+))?__/g,(m,n,s,c)=>icon(n,+s,+(c||1)));
@@ -477,19 +459,10 @@ $('#slapAgain').onclick=()=>say(slapSay);
 $$('#slapGrid div').forEach(d=>d.onclick=()=>{if(!slapT)return;if(d.dataset.w===slapT){d.classList.add('yes','pop');$('#slapClue').textContent='✅ '+slapT+'!';good();slapT=null}else{d.classList.add('no','wob');bad()}});
 /* explore */
 $$('#explore .it').forEach(g=>g.onclick=()=>{const b=g.getBoundingClientRect(),h=$('#explore').getBoundingClientRect(),k=h.width/$('#explore').offsetWidth;const t=document.createElement('div');t.className='tag';t.textContent=g.dataset.w;t.style.left=(b.left+b.width/2-h.left)/k+'px';t.style.top=(b.top+b.height/2-h.top)/k+'px';$('#explore').append(t);say(g.dataset.w)});
-/* TPR */
-let tpr=[],cur;
-$('#tprNext').onclick=()=>{if(!tpr.length)tpr=shuffle(WORDS);cur=tpr.pop();$('#tprPic').innerHTML=icon(cur[0],220);$('#tprWord').textContent=cur[0];$('#tprAct').textContent=cur[5];$('#tprAct').style.visibility='hidden';$('#tprWord').classList.remove('pop');void $('#tprWord').offsetWidth;$('#tprWord').classList.add('pop');say(cur[0])};
-$('#tprShow').onclick=()=>$('#tprAct').style.visibility='visible';
 /* boxes, picks, speak */
 $('#mbox').onclick=e=>{const m=$('#mbox');m.classList.remove('wob');void m.offsetWidth;m.classList.add('wob');for(let i=0;i<8;i++)tone(120+Math.random()*200,.07,i*.08,'square',.12)};
 $$('.pick').forEach(p=>p.onclick=()=>{p.classList.add(+p.dataset.ok?'yes':'no','pop');+p.dataset.ok?good():bad()});
 document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s&&!s.classList.contains('mys'))say(s.dataset.say)});
-/* sentence strips */
-const STR=[["There's a bed.",0],["There are two pillows.",1],["There are three dolls.",1],["There's a cupboard.",0],["There are two balls.",1],["There's a teddy.",0]];
-$('#strips').innerHTML=STR.map(s=>`<div class="strip" data-c="${s[1]}">${s[0].replace("There's","There<b class='hl'>'s</b>").replace(/are (\w+) (\w+)s\./,"<b class='hl'>are</b> $1 $2<b class='hl'>s</b>.")}</div>`).join('');
-function moveStrip(d){$('#col'+d.dataset.c).append(d);d.classList.add('pop');tone(660,.12)}
-$$('.strip').forEach(d=>d.onclick=()=>moveStrip(d));
 /* finger check */
 const FG=[['kite',1,"There's a kite."],['book',4,'There are four books.'],['cupboard',1,"There's a cupboard."],['ball',2,'There are two balls.'],['teddy',1,"There's a teddy."],['car',3,'There are three cars.'],['pillow',2,'There are two pillows.'],['puzzle',1,"There's a puzzle."]];
 let fg=0;
@@ -498,13 +471,6 @@ $('#fgNext').onclick=()=>{fg=(fg+1)%FG.length;const[w,n,s]=FG[fg];$('#fgPic').in
 /* chant */
 let chantTimers=[];
 function stopChant(){chantTimers.forEach(clearTimeout);chantTimers=[];$$('#chant p').forEach(p=>p.classList.remove('on'))}
-$('#chantGo').onclick=()=>{stopChant();const beat=.5,lines=$$('#chant p');for(let r=0;r<2;r++)lines.forEach((p,i)=>{const t0=(r*4+i)*beat*4;for(let b=0;b<4;b++){tone(b%2?180:90,.14,t0+b*beat,b%2?'square':'sine',b%2?.08:.5);tone([523,659,784,659][b],.2,t0+b*beat,'triangle',.08)}chantTimers.push(setTimeout(()=>{lines.forEach(x=>x.classList.remove('on'));p.classList.add('on')},t0*1000))});chantTimers.push(setTimeout(stopChant,32*beat*1000))};
-/* basket */
-const BC=[['bed',1,"There's a bed."],['book',8,'There are eight books.'],['pillow',2,'There are two pillows.'],['cupboard',1,"There's a cupboard."],['pencil',5,'There are five pencils.'],['car',10,'There are ten cars.'],['doll',1,"There's a doll."],['puzzle',6,'There are six puzzles.'],['shelf',1,"There's a shelf."],['blanket',1,"There's a blanket."],['kite',1,"There's one kite."],['toy box',2,'There are two toy boxes.'],['ball',1,"There's a ball."]];
-const bcs=shuffle(BC);let sel=null;
-$('#cards').innerHTML=bcs.map((c,i)=>`<div class="bc" data-i="${i}">${i+1}</div>`).join('')+`<div class="bc" style="background:none;box-shadow:none;font-size:70px">🏁</div>`;
-$$('.bc[data-i]').forEach(d=>d.onclick=()=>{const[w,n]=bcs[d.dataset.i];$$('.bc').forEach(x=>x.classList.remove('sel'));sel=d;d.classList.add('open','sel','pop');const s=n>6?38:n>3?44:n>1?70:120;d.innerHTML=`<div>${icon(w,s,n)}</div>`;$('#picked').textContent='Say it: ___ '+(n>1?w.replace('toy box','toy boxe')+'s':w)+' ('+n+')';tone(600,.1)});
-$$('.basket').forEach(b=>b.onclick=()=>{if(!sel)return;const c=bcs[sel.dataset.i];if((c[1]>1?1:0)===+b.dataset.b){good();$('#picked').textContent='✅ '+c[2];say(c[2]);const s=$('span',b);s.textContent=+s.textContent+1;sel.classList.remove('sel');sel.classList.add('used');sel=null}else{bad();b.classList.remove('wob');void b.offsetWidth;b.classList.add('wob');$('#picked').textContent='🤔 One, or two or more?'}});
 /* word bank */
 $('#bank').innerHTML=[...ORDER,'book','car','pencil','puzzle'].map(w=>`<div data-say="${w}">${icon(w,110)}<br>${w}</div>`).join('');
 /* memory */
@@ -555,6 +521,6 @@ addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA'){if(e.key==='Esc
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.blur()});
 $$('[data-ov]').forEach(b=>b.onclick=()=>overlay(b.dataset.ov));$('#dfull').onclick=full;$('#dprev').onclick=prev;$('#dnext').onclick=next;
 const start=parseInt(location.hash.slice(1))||1;go(start-1,location.search==='?all');
-if(location.search==='?all'){$$('.strip').forEach(moveStrip);$$('*').forEach(e=>e.style.animation='none')}
+if(location.search==='?all'){$$('*').forEach(e=>e.style.animation='none')}
 </script>
 </body></html>
